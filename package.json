@@ -75,7 +75,7 @@
     "scripts": {
         "compile": "tsc -p ./",
         "watch": "tsc -watch -p ./",
-        "vscode:prepublish": "npm run compile",
+        "vscode:prepublish": "node scripts/reset-enum.js && npm run compile",
         "package": "vsce package -o abap-auto-logon.vsix"
     },
     "devDependencies": {

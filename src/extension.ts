@@ -115,8 +115,17 @@ async function logonToConfigured(): Promise<void> {
  * reads contributions at startup, a changed enum needs a window reload to show
  * up; we offer that only when `interactive` is true (manual refresh) so startup
  * stays non-disruptive.
+ *
+ * In development mode (F5) `extensionPath` is the source checkout, so writing
+ * would put the developer's real destination IDs into the tracked
+ * `package.json`. The automatic sync is therefore skipped there; only an
+ * explicit Refresh command writes, and `vscode:prepublish` resets the enum
+ * before packaging either way.
  */
 async function refreshDestinationEnum(context: vscode.ExtensionContext, interactive: boolean): Promise<void> {
+    if (!interactive && context.extensionMode === vscode.ExtensionMode.Development) {
+        return;
+    }
     const destinations = readDestinations();
     const changed = syncEnum(extensionPackageJsonPath(context.extensionPath), destinations);
     if (!changed) {
