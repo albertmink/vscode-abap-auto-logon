@@ -1,0 +1,87 @@
+{
+    "name": "abap-auto-logon",
+    "displayName": "ABAP Auto Logon for ADT",
+    "description": "Log on to your ABAP destinations automatically at startup, using the ADT for VS Code extension.",
+    "version": "0.0.1",
+    "publisher": "local",
+    "author": "Albert Mink",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/albertmink/vscode-abap-auto-logon.git"
+    },
+    "bugs": {
+        "url": "https://github.com/albertmink/vscode-abap-auto-logon/issues"
+    },
+    "homepage": "https://github.com/albertmink/vscode-abap-auto-logon#readme",
+    "license": "MIT",
+    "preview": true,
+    "engines": {
+        "vscode": "^1.109.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "keywords": [
+        "ABAP",
+        "ADT",
+        "SAP",
+        "logon",
+        "login",
+        "destination",
+        "autologon"
+    ],
+    "extensionDependencies": [
+        "SAPSE.adt-vscode"
+    ],
+    "main": "./dist/extension.js",
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "contributes": {
+        "commands": [
+            {
+                "command": "abap-auto-logon.logonToConfigured",
+                "category": "ABAP",
+                "title": "Log On to Configured Destinations"
+            },
+            {
+                "command": "abap-auto-logon.refreshDestinationList",
+                "category": "ABAP",
+                "title": "Refresh Auto Logon Destination List"
+            }
+        ],
+        "configuration": {
+            "title": "ABAP Auto Logon for ADT",
+            "properties": {
+                "abapAutologon.onStartup": {
+                    "type": "boolean",
+                    "default": false,
+                    "markdownDescription": "Automatically log on to the destinations listed in `#abapAutologon.destinations#` when VS Code finishes starting up."
+                },
+                "abapAutologon.destinations": {
+                    "type": "array",
+                    "default": [],
+                    "items": {
+                        "type": "string",
+                        "enum": [],
+                        "enumDescriptions": []
+                    },
+                    "uniqueItems": true,
+                    "markdownDescription": "ABAP destination IDs to log on to. The dropdown is populated from the destinations in your ADT `destinations.json` (refreshed on startup; reload the window after adding new destinations). The actual logon (credential / SNC / browser prompt) is handled by the ADT extension."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "vscode:prepublish": "npm run compile",
+        "package": "vsce package -o abap-auto-logon.vsix"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.109.0",
+        "@vscode/vsce": "^3.2.0",
+        "typescript": "^5.4.0"
+    }
+}
