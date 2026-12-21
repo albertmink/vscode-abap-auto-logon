@@ -3,7 +3,7 @@
     "displayName": "ABAP Auto Logon for ADT",
     "description": "Log on to your ABAP destinations automatically at startup, using the ADT for VS Code extension.",
     "version": "0.0.1",
-    "publisher": "local",
+    "publisher": "albertMink",
     "author": "Albert Mink",
     "repository": {
         "type": "git",
